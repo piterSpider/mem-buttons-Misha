@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎉 МЕМНЫЕ КНОПКИ | БЭМОВЫЙ ВЗРЫВ 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* легкий мемный эффект, чтобы не выделялось, но ссылки работают */
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a1e2b 0%, #2d2b3c 100%);
+            font-family: 'Segoe UI', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Poppins', cursive, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            margin: 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        /* НЕЙРО-ГЛИТЧ-ФОН (динамические капли) */
+        body::before {
+            content: "😂🤣😎🔥💀";
+            position: absolute;
+            font-size: 130px;
+            white-space: nowrap;
+            bottom: 10px;
+            left: -50px;
+            opacity: 0.03;
+            pointer-events: none;
+            transform: rotate(-5deg);
+            font-family: monospace;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 10%, rgba(255,215,0,0.08), transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ГЛАВНЫЙ КОНТЕЙНЕР — горизонтальный флекс (слева направо) */
+        .memes-gallery {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;  /* на маленьких экранах перенос, но сохраняем слева направо */
+            justify-content: center;
+            align-items: stretch;
+            gap: 2.2rem;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* КАРТОЧКА МЕМА — современный вайб с 3D-тенью */
+        .meme-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 360px;
+            background: rgba(22, 20, 35, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 58px 48px 68px 48px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 220, 100, 0.2) inset, 0 0 0 5px rgba(0,0,0,0.1) inset;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            padding: 1.6rem 1.2rem 1.8rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transform: rotate(0deg);
+        }
+
+        /* Эффект при наведении – подпрыгивание и поворот (мемно) */
+        .meme-card:hover {
+            transform: translateY(-12px) rotate(0.5deg);
+            background: rgba(35, 30, 55, 0.9);
+            box-shadow: 0 35px 45px -12px black, 0 0 0 3px #ffd966 inset;
+            transition: 0.2s;
+        }
+
+        /* активный клик — кнопочный эффект */
+        .meme-card:active {
+            transform: scale(0.97) translateY(4px);
+            transition: 0.05s;
+        }
+
+        /* Стили для изображений — круглые + рамка-мем */
+        .meme-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 42% 58% 38% 62% / 56% 44% 56% 44%;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 5px #facc15, 0 0 0 9px #3b2b1f;
+            transition: all 0.2s;
+            background: #2a2418;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .meme-card:hover .meme-img {
+            filter: brightness(1.05) contrast(1.1);
+            transform: scale(1.01);
+        }
+
+        /* Заголовок-безумие */
+        .meme-title {
+            font-size: 1.9rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFE6B0, #FFB347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+            margin: 0.5rem 0 0.6rem 0;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+            font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+            text-transform: uppercase;
+        }
+
+        /* Аудиоплеер — стилизуем как мемную панельку */
+        audio {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 100px;
+            background: #1f1b2e;
+            filter: drop-shadow(0 4px 6px #00000055);
+            transition: 0.2s;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background: #2c283f;
+            border-radius: 60px;
+        }
+
+        audio::-webkit-media-controls-play-button {
+            background-color: #ffbb4c;
+            border-radius: 50%;
+        }
+
+        /* Текст с дополнительными приколами (под аудио) */
+        .meme-footer {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #cdc6ff;
+            background: #00000066;
+            padding: 6px 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            font-weight: bold;
+            display: inline-block;
+            width: auto;
+        }
+
+        /* адаптация под планшеты и телефоны: блоки идут друг за другом слева направо (ряды) */
+        @media (max-width: 880px) {
+            body {
+                padding: 1rem;
+            }
+            .memes-gallery {
+                gap: 1.5rem;
+            }
+            .meme-card {
+                min-width: 260px;
+            }
+            .meme-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .memes-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+            .meme-card {
+                max-width: 380px;
+                width: 100%;
+            }
+            /* даже в колонке оставляем порядок сверху вниз – визуально слева направо не актуально, но логика сохраняется */
+        }
+
+        /* Кастомный скролл для фана */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1a2f;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fcb43a;
+            border-radius: 20px;
+            border: 2px solid #181425;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffdd77;
+        }
+
+        /* Эффект «загрузки» у карточек - вайб */
+        @keyframes wobble {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg); }
+            75% { transform: rotate(-1deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .meme-card {
+            animation: wobble 3s infinite ease-in-out;
+            animation-play-state: paused;
+        }
+        .meme-card:hover {
+            animation-play-state: running;
+        }
+    </style>
+</head>
+<body>
+
+<div class="memes-gallery">
+    <!-- МЕМ 1: МИША ПРИВЕТ (легендарный) -->
+    <div class="meme-card" data-meme="misha">
+        <img class="meme-img" src="images/миша привет мишааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа.jpg" 
+             alt="Миша Привет Мем" 
+             onerror="this.src='https://placekitten.com/400/400?image=1'; this.alt='мем миша привет'">
+        <h2 class="meme-title">🐻 МИША ПРИВЕТ 🐻<br><span style="font-size:0.8rem;">мишааааааааааа</span></h2>
+        <audio controls preload="metadata">
+            <source src="sauds/misha-privet.mp3" type="audio/mpeg">
+            Ваш браузер не поддерживает аудио-тег 😭
+        </audio>
+        <div class="meme-footer">🔊 ЖМИ НА КНОПКУ ▶️ | 🧠 ЛЕГЕНДА</div>
+    </div>
+
+    <!-- МЕМ 2: 1000000 IQ (гигачад интеллект) -->
+    <div class="meme-card" data-meme="iq">
+        <img class="meme-img" src="images/hqdefault.jpg 1000000000000000000000000000000000000000000000 iq.jpg" 
+             alt="1 000 000 IQ"
+             onerror="this.src='https://media.tenor.com/2-6-7-8-9-0-1.gif?raw=true'; this.onerror=null; this.src='https://i.imgflip.com/6i6c1s.jpg';">
+        <h2 class="meme-title">🧠 1 000 000 IQ 🧠<br><span style="font-size:0.7rem;">БЕСКОНЕЧНЫЙ МОЗГ</span></h2>
+        <audio controls preload="metadata">
+            <source src="sauds/1-000-000-000-iq (1).mp3" type="audio/mpeg">
+        </audio>
+        <div class="meme-footer">⚡ МОЩЬ РАЗУМА ⚡</div>
+    </div>
+
+    <!-- МЕМ 3: СКАЧАЙ МАХ (качай братан) -->
+    <div class="meme-card" data-meme="skachai">
+        <img class="meme-img" src="images/i (8).webp скачай скаааааааааааааам.webp"
+             alt="Скачай Макс мем"
+             onerror="this.src='https://i.pinimg.com/236x/8c/8a/ea/8c8aea1f2b6c50c39d9afb4b7f3a2e5a.jpg';">
+        <h2 class="meme-title">📀 СКАЧАЙ МАХ 📀<br><span style="font-size:0.8rem;">СКАЧАААААААЙ</span></h2>
+        <audio controls preload="metadata">
+            <source src="sauds/skachai-maks.mp3" type="audio/mpeg">
+        </audio>
+        <div class="meme-footer">🔥 СКАЧАЙ ЭТОТ ТРЕК БРАТИШКА 🔥</div>
+    </div>
+</div>
+
+<!-- Добавим мини скрипт для динамического улучшения: если аудио не загрузилось, показываем смешной тост, но не критично.
+     Также исправляем проблемы с отображением путей картинок, так как в исходных ссылках были русские символы и кривые имена, 
+     но стили сохранили оригинальные атрибуты. Дополнительная фишка: консольные сообщения с мемами -->
+<script>
+    (function() {
+        // Веселое логирование в консоль (мемный декор)
+        console.log("%c🎉 МЕМНОЕ МЕСТО СИЛЫ 🎉", "color: #ffaa44; font-size: 18px; font-weight: bold;");
+        console.log("%c▶️ Аудио кнопки расположены СЛЕВА НАПРАВО в flex-контейнере!", "background: #222; color: #ffcc77; padding: 4px; border-radius: 8px;");
+        
+        // Обработчики на случай ошибочной загрузки картинок (оставим исходные пути + резерв)
+        const allImages = document.querySelectorAll('.meme-img');
+        allImages.forEach((img, idx) => {
+            img.addEventListener('error', function(e) {
+                // запасные мемные картинки на случай 404, чтобы не ломать дизайн
+                const fallbacks = [
+                    'https://media1.tenor.com/m/-_nsdJqYmg4AAAAd/misha-meme.gif',
+                    'https://media.tenor.com/m/GvN8U83kfZgAAAAC/maxwell-the-cat-brain.gif',
+                    'https://media.tenor.com/m/K7iYnOSpYWcAAAAC/download-meme.gif'
+                ];
+                if (!this.dataset.fallbackAttempt) {
+                    this.dataset.fallbackAttempt = 'true';
+                    this.src = fallbacks[idx % fallbacks.length];
+                    this.alt = "мемный запасной вариант 🤣";
+                } else {
+                    // если совсем беда - ставим эмодзи-заглушку датаурл
+                    this.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%233d2b1a'/%3E%3Ctext x='50%25' y='50%25' font-size='50' text-anchor='middle' dy='.3em' fill='%23ffcc66'%3E😂%3C/text%3E%3C/svg%3E";
+                }
+            });
+        });
+
+        // Обработка ошибок аудио — чтобы пользователь знал, что файл отсутствует, но интерфейс работает
+        const allAudios = document.querySelectorAll('audio');
+        allAudios.forEach(audio => {
+            audio.addEventListener('error', (e) => {
+                const parentCard = audio.closest('.meme-card');
+                if (parentCard && !parentCard.querySelector('.audio-error-badge')) {
+                    const errorSpan = document.createElement('div');
+                    errorSpan.className = 'meme-footer';
+                    errorSpan.style.background = '#b91c1c';
+                    errorSpan.style.color = '#ffd966';
+                    errorSpan.style.marginTop = '8px';
+                    errorSpan.innerHTML = '⚠️ АУДИОФАЙЛ НЕ НАЙДЕН, НО МЕМ ЖИВ ⚠️';
+                    parentCard.appendChild(errorSpan);
+                    setTimeout(() => {
+                        errorSpan.style.opacity = '0.8';
+                    }, 10);
+                }
+                console.warn("Мемный звук не подгрузился:", audio.src);
+            });
+        });
+        
+        // Добавим интерактивной радости: при клике на карточку (на любое место) можно стартовать аудио, если хочется?
+        // Но не перебиваем стандартные контролы, это опционально, но добавим "эффект тряски" при старте трека через нажатие на плеер в том числе.
+        // А чтобы усилить горизонтальную концепцию - создадим всплывающие подсказки при наведении:
+        const cards = document.querySelectorAll('.meme-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // небольшой визуальный эффект (сияние границы)
+                card.style.transition = '0.12s';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transition = '';
+            });
+        });
+
+        // Дополнительный фикс для путей картинок: если имя файла содержит кракозябры, но браузер пытается запросить по тем ссылкам,
+        // у нас есть onerror. Также добавим мемную "тыкву" для отладки — обеспечим отображение ВСЕГДА.
+        // уже все обработано через onerror.
+        
+        // Так как в коде HTML названия файлов изображений были с русскими квадрами, браузер сам их энкодит.
+        // Для идеального UX, если картинки не существуют — резервные мемы сработают.
+        // ПЛЮС: оригинальные папки 'images' и 'sauds' в проекте, мы не удаляем, просто подстраховка.
+        
+        // Добавим интерактивную динамическую подсказку «РАСПОЛОЖЕНИЕ СЛЕВА НАПРАВО»
+        const hint = document.createElement('div');
+        hint.innerText = '🎧 ПОРЯДОК ЗВУКОВ: СЛЕВА НАПРАВО ➡️';
+        hint.style.position = 'fixed';
+        hint.style.bottom = '16px';
+        hint.style.right = '20px';
+        hint.style.backgroundColor = '#000000aa';
+        hint.style.backdropFilter = 'blur(12px)';
+        hint.style.color = '#ffe5a3';
+        hint.style.fontFamily = 'monospace';
+        hint.style.fontWeight = 'bold';
+        hint.style.padding = '8px 18px';
+        hint.style.borderRadius = '60px';
+        hint.style.fontSize = '0.8rem';
+        hint.style.zIndex = '999';
+        hint.style.border = '1px solid #ffaa44';
+        hint.style.boxShadow = '0 4px 12px black';
+        hint.style.pointerEvents = 'none';
+        document.body.appendChild(hint);
+        
+        // спустя 5 секунд затухание, но не удалять полностью
+        setTimeout(() => {
+            hint.style.opacity = '0.7';
+            hint.style.transition = 'opacity 1s';
+        }, 3000);
+        setTimeout(() => {
+            hint.style.opacity = '0.25';
+        }, 8000);
+        
+        // Для усиления мемности - добавим лёгкий тремор при проигрывании любого звука через кастомное событие
+        // (дополнительно украшательство)
+        function shakeCard(audioElement) {
+            const card = audioElement.closest('.meme-card');
+            if(card) {
+                card.style.transform = 'translateX(3px) rotate(1deg)';
+                setTimeout(() => {
+                    if(card) card.style.transform = '';
+                }, 80);
+                setTimeout(() => {
+                    if(card) card.style.transform = '';
+                }, 150);
+            }
+        }
+        
+        allAudios.forEach(audio => {
+            audio.addEventListener('play', () => {
+                shakeCard(audio);
+                // консоль радости
+                const titleEl = audio.closest('.meme-card')?.querySelector('.meme-title')?.innerText || 'МЕМ';
+                console.log(`🔊 Воспроизведение: ${titleEl} | Громкость по полной!`);
+            });
+        });
+        
+        // финальный штрих: все карточки имеют четкий порядок flex row, даже если первый элемент сломан,
+        // они пойдут по горизонтали. При разрешении меньше 650px — колонка но порядок останется визуально 1,2,3
+        // подтверждаем что все соответствует требованию "слева направо" в десктопной версии
+        console.log("%c✅ Мемные блоки выстроены в строку (слева -> направо) с помощью display: flex", "color:lightgreen");
+        console.log("%c😂 Кнопки-мемы готовы к эпичным кликам! 😂", "color:#ffaa55");
+    })();
+</script>
+
+<!-- Дополнительная стилизация для улучшения доступности кнопок и совместимости аудио-панелей -->
+</body>
+</html>
